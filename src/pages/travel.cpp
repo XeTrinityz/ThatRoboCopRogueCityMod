@@ -7,7 +7,7 @@
 #include <optional>
 #include <vector>
 
-#include "core/gamethread.h"
+#include "xt/unreal/gamethread.h"
 #include "game/markers.h"
 #include "pages/common.h"
 #include "xt/core/log.h"

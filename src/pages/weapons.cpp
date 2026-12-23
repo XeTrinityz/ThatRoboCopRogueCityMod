@@ -5,7 +5,7 @@
 #include <cstring>
 #include <map>
 
-#include "core/cvar.h"
+#include "xt/unreal/cvar.h"
 #include "xt/core/log.h"
 
 namespace trcm::pages
@@ -172,7 +172,7 @@ namespace trcm::pages
             const auto name = waiting.back();
             waiting.pop_back();
             const auto type = game::ClassNamed(name);
-            const auto defaults = type ? ue::Read<ue::UObject*>(type, ue::off::ClassDefaultObject) : nullptr;
+            const auto defaults = type ? ue::Read<ue::UObject*>(type, xt::unreal::off::ClassDefaultObject) : nullptr;
             const auto rifle = engine::FindClass("FPPRifle");
             if (!defaults || !rifle || !engine::IsA(defaults, rifle))
             {

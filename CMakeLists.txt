@@ -28,9 +28,11 @@ target_compile_definitions(ThatRoboCopRogueCityMod PRIVATE MOD_VERSION="${PROJEC
 target_compile_options(ThatRoboCopRogueCityMod PRIVATE /W4 /WX /permissive- /utf-8 /MP $<$<CONFIG:Release>:/Zi>)
 target_link_options(ThatRoboCopRogueCityMod PRIVATE $<$<CONFIG:Release>:/DEBUG /OPT:REF /OPT:ICF>)
 target_link_libraries(ThatRoboCopRogueCityMod PRIVATE xtkit::xtkit)
+xtkit_unreal(ThatRoboCopRogueCityMod ENGINE 5.2 LAYOUT game/layout.h)
 
 # The dev preset turns this on. A release build never has the loader.
 option(MOD_HOTLOAD "Build ThatRoboCopRogueCityModDev.asi, which reloads the mod in a running game" OFF)
 if(MOD_HOTLOAD)
     xtkit_hotload(ThatRoboCopRogueCityMod)
+    xtkit_shots(ThatRoboCopRogueCityMod)
 endif()

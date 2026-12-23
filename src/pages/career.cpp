@@ -125,7 +125,7 @@ namespace trcm::pages
         bool ApplyLevel(ue::UObject* effect, float level)
         {
             constexpr size_t Magnitude = 0x40, SetByCallerTag = 0x1D8;
-            const auto defaults = effect ? ue::Read<ue::UObject*>(effect, ue::off::ClassDefaultObject) : nullptr;
+            const auto defaults = effect ? ue::Read<ue::UObject*>(effect, xt::unreal::off::ClassDefaultObject) : nullptr;
             const auto modifiers = game::Read<ue::TArray<uint8_t>>(defaults, "GameplayEffect", "Modifiers");
             const auto abilities = game::Abilities();
             if (!modifiers || !modifiers->Data || modifiers->Num < 1 || !abilities)
