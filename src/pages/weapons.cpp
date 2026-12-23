@@ -251,7 +251,7 @@ namespace trcm::pages
             auto* browser = catalog::Make<Browser>("weapons.list.all", "Armory", "Every weapon in the game");
             browser->categories = {{"Pistols", "pistol", "cyan"}, {"SMGs", "magazine", "blue"}, {"Rifles", "rifle", "amber"},
                 {"Shotguns", "ammo", "rose"}, {"Heavy", "flame", "purple"}};
-            browser->columns = {{"Damage", "", {}}, {"Fire Rate", "rpm", {}}, {"Magazine", "", {}}};
+            browser->columns = {{"Damage", "", {}}, {"Fire Rate", " rpm", {}}, {"Magazine", "", {}}};
             browser->states = {"Carried", "Not Carried"};
             browser->primary.label = "Give";
             browser->primary.help = "Takes your second weapon's place";
