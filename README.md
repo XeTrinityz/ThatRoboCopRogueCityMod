@@ -76,7 +76,6 @@ Send `ThatRoboCopRogueCityMod.log` from the run where it went wrong. If the game
 
 ## Known limits
 
-- HDR isn't handled. The menu is drawn for SDR.
 - Save Now overwrites the last quicksave, and Load Quicksave loads that one.
 - Field of View is the game's own setting, so it stays where you put it after the mod is gone.
 - With No Reload on, the magazine number on the HUD is one shot behind.
