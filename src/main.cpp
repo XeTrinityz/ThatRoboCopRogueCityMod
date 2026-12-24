@@ -7,6 +7,7 @@
 XT_MOD({
     .game = "RoboCop Rogue City",
     .version = MOD_VERSION,
+    .download = "https://www.nexusmods.com/robocoproguecity/mods/107",
     .pages = &trcm::pages::Add,
     .loaded = &trcm::pages::Loaded,
     .start = &trcm::start::Start,
