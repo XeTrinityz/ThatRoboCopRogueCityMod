@@ -77,7 +77,7 @@ namespace trcm::pages
 
         Toggle* EndlessSlomo()
         {
-            auto* row = catalog::Make<Toggle>("player.abilities.slomo", "Endless Slow Motion", "The bar never runs down");
+            auto* row = catalog::Make<Toggle>("player.abilities.slomo", "Infinite Slow Motion", "The bar never runs down");
             HoldFloats(row, &Slomo, "SlomoModeComponent", {"ConsumedPercentagePerSecond", "AmountValueToConsumeWhenActivated"},
                 [](Toggle*, float) { return 0.0f; });
             return row;
@@ -102,10 +102,10 @@ namespace trcm::pages
 
     void AddPlayer()
     {
-        auto& page = catalog::AddPage("RoboCop", "user");
+        auto& page = catalog::AddPage("Player", "user");
         auto& tab = catalog::AddTab(page, "General");
-        catalog::Add(tab, "Health",
-            {FlagToggle("player.health.god", "God Mode", "Nothing hurts you", &Health, &game::HasSave, "HealthComponent",
+        catalog::Add(tab, "Survival",
+            {FlagToggle("player.health.god", "Invincibility", "Nothing hurts you", &Health, &game::HasSave, "HealthComponent",
                  {"bCanHealthBeDecreased"}, false),
                 Percent("player.health.damage", "Damage Taken", "How hard hits land on you", 0, 400, &Health, "FPPHealthComponent",
                     {"DamageMultiplier"}),
@@ -117,10 +117,10 @@ namespace trcm::pages
                  {"MaxWalkSpeed", "MaxSpeedRunning"}),
                 Percent("player.move.sprint", "Sprint Speed", "How fast RoboCop sprints", 50, 400, &game::Movement,
                     "BaseMovementComponent", {"MaxSpeedSprinting"})})
-            .Look("gauge", "cyan");
+            .Look("footsteps", "cyan");
         catalog::Add(tab, "Stealth",
-            {FlagToggle("player.stealth.unseen", "Unseen", "Enemies don't notice you", &Seen, &game::HasSave, "GameplayComponent",
+            {FlagToggle("player.stealth.unseen", "Ignored by Enemies", "Enemies don't notice you", &Seen, &game::HasSave, "GameplayComponent",
                 {"bVisibleForAI", "bCanBeTargetForEnemy"}, false)})
-            .Look("eye", "purple");
+            .Look("eye-off", "purple");
     }
 }

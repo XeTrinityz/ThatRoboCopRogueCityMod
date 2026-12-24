@@ -173,7 +173,7 @@ namespace trcm::pages
     {
         auto& page = catalog::AddPage("Career", "star");
         auto& tab = catalog::AddTab(page, "General");
-        auto* experience = Adder("career.skills.xp", "Add Experience", "Levels up for skill points", 20000, 500, 1000, &AddExperience);
+        auto* experience = Adder("career.skills.xp", "Add XP", "Levels up for skill points", 20000, 500, 1000, &AddExperience);
         // Locks are read while the menu draws, off the game thread.
         static std::atomic<bool> atMost = false;
         ticker::WhileMenuOpen([pace = Pace(500)]() mutable {

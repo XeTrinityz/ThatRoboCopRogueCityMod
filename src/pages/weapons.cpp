@@ -407,15 +407,15 @@ namespace trcm::pages
         auto& tab = catalog::AddTab(page, "General");
         catalog::Add(tab, "Ammo",
             {InfiniteAmmo()})
-            .Look("infinity", "amber");
+            .Look("magazine", "amber");
         catalog::Add(tab, "Damage",
-            {Switch("weapons.damage.onehit", "One-Hit Kill", "Every hit you land kills", L"OneHitKill"),
+            {Switch("weapons.damage.onehit", "One-Hit Kills", "Every hit you land kills", L"OneHitKill"),
                 Percent("weapons.damage.scale", "Damage", "How hard your weapon hits", "HitDamage", 1000, true),
                 Percent("weapons.damage.rate", "Fire Rate", "How fast your weapon fires", "RateOfFire", 400, true)})
             .Look("flame", "rose");
         catalog::Add(tab, "Handling",
             {NoRecoil(), Off("weapons.handling.spread", "No Spread", "Shots go where you aim", "bUseSpread")})
-            .Look("crosshair", "cyan");
+            .Look("rifle", "blue");
         AddAuto9(page);
         AddArmory(page);
     }

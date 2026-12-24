@@ -8,7 +8,7 @@ The menu runs on [xtkit](https://github.com/XeTrinityz/xtkit), the kit my mods s
 
 The menu has a page for each part of the game.
 
-- RoboCop: health, abilities, movement and stealth.
+- Player: health, abilities, movement and stealth.
 - Weapons: ammo, damage and handling, every gun you can carry, and perks, chips and boards for the Auto-9.
 - Career: skill points, experience, money and the level of each skill.
 - Items: supplies, ammo and evidence, ready to add.

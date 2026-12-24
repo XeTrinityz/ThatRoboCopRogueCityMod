@@ -91,8 +91,8 @@ namespace trcm::pages
 
         Button* KillNearby()
         {
-            auto* range = catalog::Make<Slider>("world.enemies.killrange", "Range", "How far it reaches", 10.0f, 200.0f, 10.0f, 50.0f, "m");
-            auto* row = JobButton("world.enemies.kill", "Kill Nearby", "Drops every enemy around you", [range] {
+            auto* range = catalog::Make<Slider>("world.enemies.killrange", "Range", "How far it reaches", 10.0f, 200.0f, 10.0f, 50.0f, " m");
+            auto* row = JobButton("world.enemies.kill", "Kill Nearby Enemies", "Drops every enemy around you", [range] {
                 PostJob([range] {
                     const auto me = game::Where(game::Pawn());
                     int killed = 0;
@@ -107,7 +107,7 @@ namespace trcm::pages
                             ++killed;
                     }
                     if (!killed)
-                        return Alert(L"No enemies in range");
+                        return Alert(L"No enemies nearby");
                     Tell(std::format(L"{} down", killed));
                 });
             });
@@ -124,14 +124,14 @@ namespace trcm::pages
                 markers::Rows rows;
                 rows.shown = catalog::Make<Toggle>(id, label, help);
                 Lock(*rows.shown);
-                rows.range = catalog::Make<Slider>(id + "range", "Range", "How far away they show", 10.0f, 500.0f, 10.0f, range, "m");
+                rows.range = catalog::Make<Slider>(id + "range", "Range", "How far away they show", 10.0f, 500.0f, 10.0f, range, " m");
                 rows.style = xt::markers::ShowRow(id + "style");
                 rows.shown->options.push_back(rows.range);
                 rows.shown->options.push_back(rows.style);
                 return rows;
             };
             auto enemies = kind("enemies", "Enemies", "Everyone who's after you, through walls", 100);
-            enemies.health = catalog::Make<Toggle>("world.markers.enemieshealth", "Health Bars", "What each one has left", true);
+            enemies.health = catalog::Make<Toggle>("world.markers.enemieshealth", "Health", "What each one has left", true);
             enemies.shown->options.push_back(enemies.health);
             const auto people = kind("people", "People", "Anyone with something to say", 100);
             const auto objectives = kind("objectives", "Objectives", "Where your cases want you", 500);
@@ -141,9 +141,9 @@ namespace trcm::pages
             const auto containers = kind("containers", "Containers", "Ones with something left inside", 100);
             const auto recharge = kind("recharge", "Recharge Stations", "Where RoboCop can refill health", 100);
             const auto explosives = kind("explosives", "Explosives", "Canisters, tanks and mines", 50);
-            const auto exits = kind("exits", "Ways Out", "Doors to another area", 500);
+            const auto exits = kind("exits", "Exits", "Doors to another area", 500);
             catalog::Add(tab, "People", {enemies.shown, people.shown}).Look("users", "rose");
-            catalog::Add(tab, "Things to Find", {evidence.shown, supplies.shown, weapons.shown, containers.shown}).Look("search", "purple");
+            catalog::Add(tab, "Things to Find", {evidence.shown, supplies.shown, weapons.shown, containers.shown}).Look("search", "emerald");
             catalog::Add(tab, "Places", {objectives.shown, recharge.shown, explosives.shown, exits.shown}).Look("map-pin", "cyan");
             xt::markers::AddRows(tab, "world.look");
             markers::Use({enemies, people, objectives, evidence, supplies, weapons, containers, recharge, explosives, exits});

@@ -11,7 +11,7 @@ namespace trcm::pages
             if (!saves || !game::Return<bool>(saves, "CanSave").value_or(false))
                 return Alert(L"The game won't save right now");
             if (!game::Call(saves, "MakeQuickSave"))
-                return Alert(L"Not available in this version");
+                return Alert(L"Not in this game version. Check for an update");
             Tell(L"Saved as Quicksave");
         }
 
@@ -27,13 +27,13 @@ namespace trcm::pages
             if (!game::Call(game::Defaults("B_GlobalFunctions_C"), "TryToLoadGame", [&](game::Params& params) {
                     return params.Set("Filename", file) && params.Set<ue::UObject*>("__WorldContext", mode);
                 }))
-                Alert(L"Not available in this version");
+                Alert(L"Not in this game version. Check for an update");
         }
 
         Slider* FieldOfView()
         {
             auto* row = catalog::Make<Slider>("tools.camera.fov", "Field of View", "Goes past the game's limit of 100", 60.0f, 140.0f, 1.0f,
-                80.0f, "");
+                80.0f, "\xC2\xB0");
             row->read = []() -> std::optional<float> { return game::Return<float>(game::Settings(), "GetFOV"); };
             row->write = [](float value) {
                 game::Call(game::Settings(), "SetFOV", [value](game::Params& params) { return params.Set("Value", value); });
@@ -82,6 +82,6 @@ namespace trcm::pages
         load->confirm = "Anything since that save is lost.";
         catalog::Add(tab, "Saves", {PostButton("tools.save.now", "Save Now", "Saves where you are, any time", &game::HasSave, &SaveNow), load})
             .Look("save", "emerald");
-        catalog::Add(tab, "Screen", {FieldOfView(), HideHud()}).Look("camera", "cyan");
+        catalog::Add(tab, "Screen", {FieldOfView(), HideHud()}).Look("monitor", "cyan");
     }
 }
