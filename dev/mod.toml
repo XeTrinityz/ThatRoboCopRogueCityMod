@@ -1,0 +1,17 @@
+# What xtkit's dev/pack.py puts in the release zip.
+name = "That RoboCop Rogue City Mod"
+folder = "Game/Binaries/Win64"
+exe = "RoboCop-Win64-Shipping.exe"
+install = '''
+That RoboCop Rogue City Mod {version} for RoboCop Rogue City (Steam)
+
+1. Copy the Game folder from this zip into your RoboCop Rogue City folder and let it merge.
+   You end up with winmm.dll next to RoboCop-Win64-Shipping.exe in Game\Binaries\Win64,
+   and plugins\ThatRoboCopRogueCityMod.asi beside it.
+   If another mod already gave you an ASI loader, keep yours and copy only the plugins folder.
+2. Start the game. Press F1 to open the menu, or press both sticks in on a controller.
+
+Settings and logs are kept in plugins\ThatRoboCopRogueCityMod.
+To remove the mod, delete plugins\ThatRoboCopRogueCityMod.asi and the plugins\ThatRoboCopRogueCityMod folder.
+Delete winmm.dll too, unless another mod uses it.
+'''
